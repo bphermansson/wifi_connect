@@ -63,7 +63,7 @@ static void event_handler(void *arg, esp_event_base_t event_base,
     }
 }
 
-void initialise_wifi(void)
+void prepare_wifi(void)
 {
     s_wifi_event_group = xEventGroupCreate();
     if (s_wifi_event_group == NULL) {
@@ -81,5 +81,15 @@ void initialise_wifi(void)
     ESP_ERROR_CHECK( esp_event_handler_register(IP_EVENT, IP_EVENT_STA_GOT_IP, &event_handler, NULL) );
     ESP_ERROR_CHECK( esp_event_handler_register(SC_EVENT, ESP_EVENT_ANY_ID, &event_handler, NULL) );
     ESP_ERROR_CHECK( esp_wifi_set_mode(WIFI_MODE_STA) );
+}
+
+void start_wifi(void)
+{
     ESP_ERROR_CHECK( esp_wifi_start() );
+}
+
+void initialise_wifi(void)
+{
+    prepare_wifi();
+    start_wifi();
 }

@@ -1,6 +1,10 @@
 Refactored version of Espressif's smartconfig Example. 
 Copy wifi_handler.c and -.h to your project, then call     initialise_wifi();. This lets you use the Esptouch app to get the Esp32 to connect to your Wifi easily.
 
+For ESPectre, initialize NVS first, call `prepare_wifi()`, set up the sensing
+runtime, and then call `start_wifi()`. This creates the default event loop
+before sensing registers its handlers, and registers them before Wi-Fi starts.
+
 
 
 Original Readme follows:
@@ -21,6 +25,10 @@ Download ESPTOUCH APP from app store:
 [iOS source code](https://github.com/EspressifApp/EsptouchForIOS) is available.
 
 ### Configure the project
+
+CSI is enabled by default for ESPectre in `sdkconfig.defaults`. If you already
+have an `sdkconfig`, enable `CONFIG_ESP_WIFI_CSI_ENABLED` with menuconfig;
+defaults do not override existing settings. Rebuild and flash afterward.
 
 ```
 idf.py menuconfig

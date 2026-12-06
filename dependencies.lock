@@ -1,0 +1,41 @@
+dependencies:
+  francescopace/espectre:
+    component_hash: 3115778d990aa069a147402aaa28d9a2b27b7dccbaf68b58b9da967e1bce8ccb
+    dependencies:
+    - name: espressif/mdns
+      registry_url: https://components.espressif.com
+      require: private
+      rules:
+      - if: $CONFIG{ESPECTRE_SDK_ENABLE_DIRECT} == True
+      version: '>=1.12.0,<1.16.0'
+    - name: espressif/mqtt
+      registry_url: https://components.espressif.com
+      require: private
+      rules:
+      - if: idf_version >=6.0.0
+      - if: $CONFIG{ESPECTRE_SDK_ENABLE_MQTT} == True
+      version: 1.0.0
+    - name: idf
+      require: private
+      version: '>=5.5.3'
+    source:
+      registry_url: https://components.espressif.com/
+      type: service
+    targets:
+    - esp32
+    - esp32s2
+    - esp32s3
+    - esp32c3
+    - esp32c5
+    - esp32c6
+    version: 3.2.2
+  idf:
+    source:
+      type: idf
+    version: 6.1.0
+direct_dependencies:
+- francescopace/espectre
+- idf
+manifest_hash: a6125ff818f1972c7b83061a58989b90fd4a2072d833b0d1a8e2885cdbb0b2f3
+target: esp32s3
+version: 3.0.0
