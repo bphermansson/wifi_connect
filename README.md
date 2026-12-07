@@ -1,9 +1,14 @@
 Refactored version of Espressif's smartconfig Example. 
 Copy wifi_handler.c and -.h to your project, then call     initialise_wifi();. This lets you use the Esptouch app to get the Esp32 to connect to your Wifi easily.
 
-For ESPectre, initialize NVS first, call `prepare_wifi()`, set up the sensing
-runtime, and then call `start_wifi()`. This creates the default event loop
-before sensing registers its handlers, and registers them before Wi-Fi starts.
+The `espectre_handler` component provides the sensing integration. Call
+`espectre_init()` (which initializes NVS), `prepare_wifi()`, `espectre_setup()`,
+and `start_wifi()` in that order, then call `espectre_loop()` regularly. This
+creates the default event loop before sensing registers its handlers, and
+registers them before Wi-Fi starts.
+The application logs when motion starts after sensing is ready, not while
+motion continues or when it stops. Warnings and errors remain visible; boot
+messages can appear before the application configures logging.
 
 
 
