@@ -9,12 +9,15 @@
 #include "esp_log.h"
 #include "esp_netif.h"
 #include "esp_smartconfig.h"
+static bool s_is_connected = false;
 
 static EventGroupHandle_t s_wifi_event_group;
 static const int CONNECTED_BIT = BIT0;
 static const int ESPTOUCH_DONE_BIT = BIT1;
 static const char *TAG = "smartconfig_example";
-
+bool is_wifi_connected(void) {
+    return s_is_connected;
+}
 static void smartconfig_task(void *arg)
 {
     ESP_ERROR_CHECK(esp_smartconfig_set_type(SC_TYPE_ESPTOUCH));
